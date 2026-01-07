@@ -1,0 +1,601 @@
+
+<title>Nested Grid Test Form</title>
+<script>LoadScripts();</script>
+<div id="main">
+    <form id='formGridPage' class='mobileFormPage'>
+        <h2 class='green holder-white'>
+            Nested Grid Test Form
+        </h2>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Add" data-bind="click: addFormItem" class="rdpbtn btn-full btn-green" />
+        </div>
+        <div class='holder-white clearfix'>
+            <h3 class='green holder-white'>
+                Forms In Progress
+            </h3>
+            <ul data-bind="foreach: Forms">
+                <li class="holder-white">
+                    <p>
+                        <strong>Id: </strong>
+                        <span data-bind="text: Id"></span>
+                    </p>
+                    <p>
+                        <strong>Start: </strong>
+                        <span data-bind="text: FormDateStart"></span>
+                    </p>
+                    <!-- ko if:  !Complete  -->
+                    <a href="javascript:void(0)" data-bind="click: $parent.selectFormItem">
+                        <i class="icon-pencil2 green medium topright">
+                        </i>
+                    </a>
+                    <a href="javascript:void(0)" data-bind="click: $parent.removeFormItem">
+                        <i class="icon-close red medium bottomright"></i>
+                    </a>
+                    <!-- /ko -->
+                </li>
+            </ul>
+        </div>
+        <div class='holder-white clearfix'>
+            <h3 class='green holder-white'>
+                Completed Forms
+            </h3>
+            <ul data-bind="foreach: CompletedForms">
+                <li class="holder-white">
+                    <p>
+                        <strong>File: </strong>
+                        <!-- ko if:  Id > 0  -->
+                        <a data-bind="click: $parent.downloadForm">
+                            <span data-bind="text: FormType"></span>
+                        </a>
+                        <img data-bind="attr: { id: UniqueKey }" class="loadimg" src="Content/images/loading1.gif"
+                             alt="Loading" hidden="hidden" style="text-align: center;" />
+                        <!-- /ko -->
+                        <!-- ko if:  Id == 0  -->
+                        <span>PENDING...</span>
+                        <!-- /ko -->
+                    </p>
+                    <p>
+                        <strong>Date Added: </strong>
+                        <span data-bind="text: FormDateEnd"></span>
+                    </p>
+                </li>
+            </ul>
+        </div>
+        <a onclick="BackToVisitAssetDetail()" title="Back" class="fwidth-but rdpbtn">
+            Previous Page
+        </a>
+    </form>
+    <form id='Page1GridPage' class='mobileFormPage'>
+        <h3 class='green holder-white'>
+            Page1 Grid
+        </h3>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Add 'Page1' Item" data-bind="click: addItem" class="rdpbtn btn-full btn-green" />
+        </div>
+        <div class='holder-white clearfix'>
+            <ul data-bind="foreach: Page1Items">
+                <li class="holder-white">
+                    <p>
+                        <strong>Id: </strong>
+                        <span data-bind="text: Id"></span>
+                    </p>
+                    <a href="javascript:void(0)" data-bind="click: $parent.editItem">
+                        <i class="icon-pencil2 green medium topright">
+                        </i>
+                    </a>
+                    <br />
+                    <a href="javascript:void(0)" data-bind="click: $parent.removeItem">
+                        <i class="icon-close red medium bottomright">
+                        </i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Back" data-bind="click: pageBack" class="rdpbtn btn-half btn-red pleft" />
+            <input type="button" value="Next" data-bind="click: pageNext" class="rdpbtn btn-half btn-green pright" />
+        </div>
+    </form>
+    <form id='Page1DetailPage' class='mobileFormPage'>
+        <h3 class='green holder-white'>Page1 Detail</h3>
+        <div class='holder-white clearfix'>
+            <p>
+                <strong>Main Grid Item Name</strong>
+            </p>
+            <input type="text" data-bind="value: p1q1, uniqueName: true" data-rule-required="true" />
+        </div>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Back" data-bind="click: pageBack" class="rdpbtn btn-half btn-red pleft" />
+            <input type="button" value="Next" data-bind="click: pageNext" class="rdpbtn btn-half btn-green pright" />
+        </div>
+    </form>
+
+    <form id='Page2GridPage' class='mobileFormPage'>
+        <h3 class='green holder-white'>
+            Page2 Grid
+        </h3>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Add 'Page2' Item" data-bind="click: addItem" class="rdpbtn btn-full btn-green" />
+        </div>
+        <div class='holder-white clearfix'>
+            <ul data-bind="foreach: Page2Items">
+                <li class="holder-white">
+                    <p>
+                        <strong>Id: </strong>
+                        <span data-bind="text: Id"></span>
+                    </p>
+                    <a href="javascript:void(0)" data-bind="click: $parent.editItem">
+                        <i class="icon-pencil2 green medium topright">
+                        </i>
+                    </a>
+                    <br />
+                    <a href="javascript:void(0)" data-bind="click: $parent.removeItem">
+                        <i class="icon-close red medium bottomright">
+                        </i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Back" data-bind="click: pageBack" class="rdpbtn btn-half btn-red pleft" />
+            <input type="button" value="Next" data-bind="click: pageNext" class="rdpbtn btn-half btn-green pright" />
+        </div>
+    </form>
+    <form id='Page2DetailPage' class='mobileFormPage'>
+        <h3 class='green holder-white'>Page2 Detail</h3>
+        <div class='holder-white clearfix'>
+            <p>
+                <strong>Nested Grid Item Name</strong>
+            </p>
+            <input type="number" data-bind="value: p2q1, uniqueName: true" data-rule-required="true" />
+        </div>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Back" data-bind="click: pageBack" class="rdpbtn btn-half btn-red pleft" />
+            <input type="button" value="Next" data-bind="click: pageNext" class="rdpbtn btn-half btn-green pright" />
+        </div>
+    </form>
+
+    <form id='CompletionPage' class='mobileFormPage'>
+        <h3 class='green holder-white'>Complete Form</h3>
+        <div class='holder-white clearfix'>
+            <p>
+                <strong>Please be aware that you will not be able to modify this form after clicking 'Complete'.</strong>
+            </p>
+        </div>
+        <div class='holder-white clearfix'>
+            <input type="button" value="Back" data-bind="click: pageBack" class="rdpbtn btn-half btn-red pleft" />
+            <input type="button" value="Complete" class="rdpbtn btn-half btn-green pright" data-bind="click: formComplete" />
+        </div>
+    </form>
+
+</div>
+
+<script type="text/javascript">
+    function GetHeader(formId, callback) {
+        GetItem('SELECT * FROM OLNGTF_Header WHERE FormId=?', [formId], callback);
+    }
+
+    function InsertHeader(formId, callback) {
+        InsertItem('OLNGTF_Header', ['FormId'], [formId], callback);
+    }
+    function RefreshFormGrid() {
+        GetForms(formGridPageViewModel.Forms);
+        GetCompletedForms(formGridPageViewModel.CompletedForms);
+    }
+    // GRID METHODS FOR: Page1
+    function GetAllPage1Items(formId, arrayToUpdate) {
+        GetItems("SELECT * FROM OLNGTF_Page1 WHERE FormId=?", [formId], arrayToUpdate);
+    }
+
+    function GetIndividualPage1(id, callback) {
+        GetItem("SELECT * FROM OLNGTF_Page1 WHERE Id=?", [id], callback);
+    }
+
+    function RemovePage1(id, callback) {
+        ExecuteSql("DELETE FROM OLNGTF_Page1 WHERE Id=?", [id], callback);
+    }
+    function SavePage1DetailPage(model, callback) {
+        if (model.Id() == undefined) {
+            InsertItem('OLNGTF_Page1',
+            ['FormId', 'p1q1'],
+            [model.FormId(), model.p1q1()],
+            function (id) {
+                callback(id);
+            });
+        }
+        else {
+            UpdateItem('OLNGTF_Page1',
+            ['p1q1'],
+            'Id',
+            [model.p1q1(),
+            model.Id()],
+            callback);
+        }
+    }
+
+    // GRID METHODS FOR: Page2
+    function GetAllPage2Items(formId, arrayToUpdate) {
+        GetItems("SELECT * FROM OLNGTF_Page2 WHERE FormId=?", [formId], arrayToUpdate);
+    }
+
+    function GetIndividualPage2(id, callback) {
+        GetItem("SELECT * FROM OLNGTF_Page2 WHERE Id=?", [id], callback);
+    }
+
+    function RemovePage2(id, callback) {
+        ExecuteSql("DELETE FROM OLNGTF_Page2 WHERE Id=?", [id], callback);
+    }
+    function SavePage2DetailPage(model, callback) {
+        if (model.Id() == undefined) {
+            InsertItem('OLNGTF_Page2',
+            ['FormId', 'p2q1'],
+            [model.FormId(), model.p2q1()],
+            function (id) {
+                callback(id);
+            });
+        }
+        else {
+            UpdateItem('OLNGTF_Page2',
+            ['p2q1'],
+            'Id',
+            [model.p2q1(),
+            model.Id()],
+            callback);
+        }
+    }
+
+
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        ExecuteSql('\CREATE TABLE IF NOT EXISTS OLNGTF_Header (Id INTEGER PRIMARY KEY ASC, FormId INTEGER, TimeStamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP, \
+                    );');
+        ExecuteSql('\CREATE TABLE IF NOT EXISTS OLNGTF_Page1 (Id INTEGER PRIMARY KEY ASC, FormId INTEGER, TimeStamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP, \
+                p1q1 TEXT);');
+        ExecuteSql('\CREATE TABLE IF NOT EXISTS OLNGTF_Page2 (Id INTEGER PRIMARY KEY ASC, FormId INTEGER, TimeStamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP, \
+                p2q1 TEXT);');
+
+    });
+</script>
+
+<script type="text/javascript">
+    function RemoveForm(id, callback) {
+        ExecuteSql("DELETE FROM OLNGTF_Header WHERE FormId=?", [id]);
+        ExecuteSql("DELETE FROM OLNGTF_Page1 WHERE FormId=?", [id]);
+        ExecuteSql("DELETE FROM OLNGTF_Page2 WHERE FormId=?", [id]);
+
+        ExecuteSql("DELETE FROM Forms WHERE Id=?", [id], callback);
+    }
+</script>
+
+<script type="text/javascript">
+    var emptyFormItem = {
+        Id: undefined,
+        EngineerId: undefined,
+        FormType: formType,
+        VisitId: visitId,
+        AssetId: assetId,
+        JobAssetId: jobAssetId
+    };
+
+    var emptyPage1GridPage = {
+        Id: undefined,
+        FormId: undefined
+    };
+    var emptyPage1DetailPage = {
+        Id: undefined,
+        FormId: undefined,
+        p1q1: undefined
+    };
+
+    var emptyPage2GridPage = {
+        Id: undefined,
+        FormId: undefined
+    };
+    var emptyPage2DetailPage = {
+        Id: undefined,
+        FormId: undefined,
+        p2q1: undefined
+    };
+
+
+
+    function FormGridVM() {
+        var self = this;
+        self.Forms = ko.observableArray();
+        self.CompletedForms = ko.observableArray();
+        self.CurrentForm = ko.observable();
+
+        self.downloadForm = function (form) {
+            DownloadForm(form.UniqueKey);
+        };
+
+        self.addFormItem = function (model) {
+            emptyFormItem.Id = undefined;
+            emptyFormItem.EngineerId = engineerId;
+            emptyFormItem.formType = formType;
+            emptyFormItem.visitId = visitId;
+
+            SaveForm(emptyFormItem, function (id) {
+                emptyFormItem.Id = id;
+                self.CurrentForm(emptyFormItem);
+
+                InsertHeader(id, function () {
+                    GetHeader(id, function (row) {
+                        ko.mapping.fromJS(row, {}, Page1GridPageViewModel);
+                        PageNavigation('#formGridPage', '#Page1GridPage');
+                    });
+                });
+            });
+        };
+
+        self.selectFormItem = function (form) {
+            IsFormComplete(form.Id,
+            function (count) {
+                if (count > 0) {
+                    RefreshFormGrid();
+                }
+                else {
+                    self.CurrentForm(form);
+                    GetHeader(form.Id, function (row) {
+                        ko.mapping.fromJS(row, {}, Page1GridPageViewModel);
+                        PageNavigation('#formGridPage', '#Page1GridPage');
+                    });
+                }
+            });
+        };
+
+        self.removeFormItem = function (form) {
+            IsFormComplete(form.Id,
+                function (count) {
+                    if (count > 0) {
+                        RefreshFormGrid();
+                    }
+                    else {
+                        RemoveForm(form.Id, function () {
+                            RefreshFormGrid();
+                        });
+                    }
+                });
+        };
+    }
+    var formGridPageViewModel = new FormGridVM();
+    ko.applyBindings(formGridPageViewModel, document.getElementById("formGridPage"));
+    RefreshFormGrid();
+
+    function Page1GridVM() {
+        var self = this;
+        self.Page1Items = ko.observableArray();
+        self.FormId = ko.observable();
+
+        self.shouldShow = ko.computed(function () {
+            var test = self.FormId();
+            if (Page1GridPageViewModel !== undefined) {
+                GetAllPage1Items(self.FormId(), Page1GridPageViewModel.Page1Items);
+            }
+            return true;
+        }, this);
+
+        self.addItem = function () {
+            emptyPage1DetailPage.FormId = self.FormId();
+            ko.mapping.fromJS(emptyPage1DetailPage, {}, Page1DetailPageViewModel);
+            PageNavigation('#Page1GridPage', '#Page1DetailPage');
+        };
+
+        self.editItem = function (item) {
+            GetIndividualPage1(item.Id, function (row) {
+                ko.mapping.fromJS(row, {}, Page1DetailPageViewModel);
+                PageNavigation('#Page1GridPage', '#Page1DetailPage');
+            });
+        };
+
+        self.removeItem = function (item) {
+            RemovePage1(item.Id, function () {
+                GetAllPage1Items(self.FormId(), Page1GridPageViewModel.Page1Items);
+            });
+        };
+
+        self.pageBack = function () {
+            GetHeader(self.FormId(), function (row) {
+                ko.mapping.fromJS(row, {}, formGridPageViewModel);
+                PageNavigation('#Page1GridPage', '#formGridPage');
+            });
+        };
+
+        self.pageNext = function () {
+            GetHeader(self.FormId(), function (row) {
+                ko.mapping.fromJS(row, {}, Page2GridPageViewModel);
+                PageNavigation('#Page1GridPage', '#Page2GridPage');
+            });
+        };
+    }
+    var Page1GridPageViewModel = new Page1GridVM([]);
+    ko.applyBindings(Page1GridPageViewModel, document.getElementById("Page1GridPage"));
+    function Page1DetailPageVM(data) {
+        var self = this;
+        ko.mapping.fromJS(data, {}, this);
+
+        self.pageBack = function (model) {
+            GetAllPage1Items(model.FormId(), Page1GridPageViewModel.Page1Items);
+            PageNavigation('#Page1DetailPage', '#Page1GridPage');
+        };
+
+        self.pageNext = function (model) {
+            if ($('#Page1DetailPage').valid()) {
+
+                SavePage1DetailPage(model, function () {
+                    GetAllPage1Items(model.FormId(), Page1GridPageViewModel.Page1Items);
+                    PageNavigation('#Page1DetailPage', '#Page1GridPage');
+                });
+            }
+        };
+
+
+
+
+
+    }
+
+    var Page1DetailPageViewModel = new Page1DetailPageVM(emptyPage1DetailPage);
+    ko.applyBindings(Page1DetailPageViewModel, document.getElementById("Page1DetailPage"));
+
+    function Page2GridVM() {
+        var self = this;
+        self.Page2Items = ko.observableArray();
+        self.FormId = ko.observable();
+
+        self.shouldShow = ko.computed(function () {
+            var test = self.FormId();
+            if (Page2GridPageViewModel !== undefined) {
+                GetAllPage2Items(self.FormId(), Page2GridPageViewModel.Page2Items);
+            }
+            return true;
+        }, this);
+
+        self.addItem = function () {
+            emptyPage2DetailPage.FormId = self.FormId();
+            ko.mapping.fromJS(emptyPage2DetailPage, {}, Page2DetailPageViewModel);
+            PageNavigation('#Page2GridPage', '#Page2DetailPage');
+        };
+
+        self.editItem = function (item) {
+            GetIndividualPage2(item.Id, function (row) {
+                ko.mapping.fromJS(row, {}, Page2DetailPageViewModel);
+                PageNavigation('#Page2GridPage', '#Page2DetailPage');
+            });
+        };
+
+        self.removeItem = function (item) {
+            RemovePage2(item.Id, function () {
+                GetAllPage2Items(self.FormId(), Page2GridPageViewModel.Page2Items);
+            });
+        };
+
+        self.pageBack = function () {
+            GetHeader(self.FormId(), function (row) {
+                ko.mapping.fromJS(row, {}, Page1GridPageViewModel);
+                PageNavigation('#Page2GridPage', '#Page1GridPage');
+            });
+        };
+
+        self.pageNext = function () {
+            GetHeader(self.FormId(), function (row) {
+                ko.mapping.fromJS(row, {}, CompletionPageViewModel);
+                PageNavigation('#Page2GridPage', '#CompletionPage');
+            });
+        };
+    }
+    var Page2GridPageViewModel = new Page2GridVM([]);
+    ko.applyBindings(Page2GridPageViewModel, document.getElementById("Page2GridPage"));
+    function Page2DetailPageVM(data) {
+        var self = this;
+        ko.mapping.fromJS(data, {}, this);
+
+        self.pageBack = function (model) {
+            GetAllPage2Items(model.FormId(), Page2GridPageViewModel.Page2Items);
+            PageNavigation('#Page2DetailPage', '#Page2GridPage');
+        };
+
+        self.pageNext = function (model) {
+            if ($('#Page2DetailPage').valid()) {
+
+                SavePage2DetailPage(model, function () {
+                    GetAllPage2Items(model.FormId(), Page2GridPageViewModel.Page2Items);
+                    PageNavigation('#Page2DetailPage', '#Page2GridPage');
+                });
+            }
+        };
+
+
+
+
+
+    }
+
+    var Page2DetailPageViewModel = new Page2DetailPageVM(emptyPage2DetailPage);
+    ko.applyBindings(Page2DetailPageViewModel, document.getElementById("Page2DetailPage"));
+
+    function CompletionPageVM(data) {
+        var self = this;
+        ko.mapping.fromJS(data, {}, this);
+
+        self.pageBack = function (model) {
+            GetHeader(model.FormId(), function (row) {
+                ko.mapping.fromJS(row, {}, Page2GridPageViewModel);
+                PageNavigation('#CompletionPage', '#Page2GridPage');
+            });
+        };
+
+        self.formComplete = function (model) {
+            CompleteNewForm(model.FormId(), function () {
+                if (typeof formGridPageViewModel !== 'undefined') {
+                    RefreshFormGrid();
+                    PageNavigation('#CompletionPage', '#formGridPage');
+                }
+
+                if (typeof formGridPageViewModel === 'undefined') {
+                    if (assetId != undefined)
+                        BackToAssetDetail();
+
+                    BackToVisitDetail();
+                }
+            });
+        };
+    }
+
+    var CompletionPageViewModel = new CompletionPageVM();
+    ko.applyBindings(CompletionPageViewModel, document.getElementById("CompletionPage"));
+
+</script>
+
+<script type="text/javascript">
+    function CompleteNewForm(formId, callback) {
+        ExecuteSql('SELECT * FROM OLNGTF_Header WHERE FormId=?', [formId], function (t, data) {
+            var form = {
+                header: {},
+                Page1Items: [],
+                Page2Items: [],
+
+                attachmentGuids: []
+            };
+            form.header = data.rows.item(0);
+
+
+
+            ExecuteSql('SELECT * FROM OLNGTF_Page1 WHERE FormId=?', [formId], function (t, data) {
+                for (var i = 0; i < data.rows.length; i++) {
+                    var row = data.rows.item(i);
+                    form.Page1Items.push(row);
+
+                }
+                ExecuteSql('SELECT * FROM OLNGTF_Page2 WHERE FormId=?', [formId], function (t, data) {
+                    for (var i = 0; i < data.rows.length; i++) {
+                        var row = data.rows.item(i);
+                        form.Page2Items.push(row);
+
+                    }
+
+
+                    CompleteForm(formId, form, 0, callback);
+
+                });
+            });
+
+        });
+    }
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $.validator.setDefaults({
+            ignore: []
+        });
+
+        $("#formGridPage").show();
+
+
+
+    });
+</script>
